@@ -329,7 +329,6 @@ class SpeechManager(private val context: Context) {
             put("语音测试，计算结果一百二十三", "tip_test")
             put("语音播报已开启", "tip_on")
             put("语音播报已关闭", "tip_off")
-            put("本机不支持语音输入，请用数字键输入", "tip_no_recognizer")
             // 逗号/句号读成短停顿，让「完整播报」的每一步之间有呼吸
             put("，", "pause")
             put("。", "pause")

@@ -828,7 +828,7 @@ class MainActivity : Activity() {
             .show()
     }
 
-    // ---------------- 语音总开关与语音输入 ----------------
+    // ---------------- 语音总开关 ----------------
 
     private fun toggleSound(switch: Switch) {
         if (!speech.enabled) {
