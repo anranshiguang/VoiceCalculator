@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  「✓ 保存」胶囊：和播报按钮同一套做法（胶囊 + 细边 + 上下渐变），
+  只是整体换成绿色系——淡绿底 + 绿边 + 深绿字，一眼看出是能点的保存键，
+  也不会和左边实心的绿色圆形序号撞形状。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="?attr/vcPillTop"
+                android:endColor="?attr/vcPillBottom" />
+            <stroke
+                android:width="1.5dp"
+                android:color="?attr/vcKeyStroke" />
+            <corners android:radius="19dp" />
+        </shape>
+    </item>
+</layer-list>

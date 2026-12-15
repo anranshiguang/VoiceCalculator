@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 编辑中数字的高亮方框：白底 + 蓝色描边 + 圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/vcCard" />
+    <stroke
+        android:width="2dp"
+        android:color="?attr/vcAccent" />
+    <corners android:radius="7dp" />
+</shape>

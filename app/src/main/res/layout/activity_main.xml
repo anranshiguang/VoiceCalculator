@@ -1,0 +1,1532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/vcBg"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp">
+
+        <com.example.voicecalculator.CalcBadgeView
+            android:id="@+id/btnTopIcon"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="语音计算器" />
+
+        <!-- 店名：点一下隐藏、显示祝福语；5 秒内点两下可改名。
+             正在修改数字时这里临时让位给提示，避免底部被键盘挡住 -->
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="start|center_vertical"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.01"
+            android:maxLines="1"
+            android:text="@string/title"
+            android:textColor="?attr/vcText"
+            android:textSize="20sp" />
+
+        <!-- 右上角药丸喇叭：语音播报总开关（关闭需二次确认） -->
+        <FrameLayout
+            android:id="@+id/btnTopSpeaker"
+            android:layout_width="58dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_speaker_pill"
+            android:contentDescription="语音播报开关">
+
+            <ImageView
+                android:id="@+id/imgTopSpeaker"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_speaker_blue" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 三个页面 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- 第一页：计算 -->
+        <LinearLayout
+            android:id="@+id/pageCalc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <ScrollView
+                android:id="@+id/stepsScroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="2.7"
+                android:fillViewport="false"
+                android:minHeight="80dp">
+
+                <LinearLayout
+                    android:id="@+id/stepsContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="8dp" />
+            </ScrollView>
+
+            <!-- 绿色结果区：上排小标签 + 播报，中间大数字最醒目，底部一行小字算式 -->
+            <FrameLayout
+                android:id="@+id/resultCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_result_green"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:elevation="5dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="14dp"
+                    android:paddingTop="11dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/resultIcon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="计算结果"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/ic_check_circle" />
+
+                        <TextView
+                            android:id="@+id/resultLabel"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:includeFontPadding="false"
+                            android:text="计算结果"
+                            android:textColor="?attr/vcGreenLabel"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/btnRepeat"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_pill_save"
+                            android:drawableStart="@drawable/ic_speaker_blue"
+                            android:drawablePadding="3dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:paddingStart="9dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="5dp"
+                            android:text="播报"
+                            android:textColor="?attr/vcGreenLabel"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/resultText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="start"
+                        android:includeFontPadding="false"
+                        android:maxLines="1"
+                        android:singleLine="true"
+                        android:text="0"
+                        android:textColor="?attr/vcText"
+                        android:textSize="40sp" />
+
+                    <TextView
+                        android:id="@+id/exprText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:breakStrategy="simple"
+                        android:ellipsize="end"
+                        android:gravity="start"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="0.02"
+                        android:maxLines="2"
+                        android:text=""
+                        android:textColor="?attr/vcGreenExpr"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- 数字键盘 -->
+            <LinearLayout
+                android:id="@+id/keypad"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="2dp"
+                android:layout_weight="3.35"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnC"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_red"
+                        android:text="C"
+                        android:textColor="?attr/vcKeyRedText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnBack"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_gray"
+                        android:contentDescription="删除"
+                        android:text=""
+                        android:textColor="?attr/vcTextSub"
+                        app:keyGlyph="backspace" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnUndo"
+                        style="@style/KeyText.KeyWord"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_gray"
+                        android:text="退回"
+                        android:textColor="?attr/vcTextSub"
+                        android:textStyle="bold"
+                        app:textYOffset="1dp" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnDiv"
+                        style="@style/KeyText.KeyOp"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_accent"
+                        android:text="÷"
+                        android:textColor="?attr/vcKeyAccentText" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn7"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="7"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn8"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="8"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn9"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="9"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnMul"
+                        style="@style/KeyText.KeyOp"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_accent"
+                        android:text="×"
+                        android:textColor="?attr/vcKeyAccentText" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn4"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="4"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn5"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="5"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn6"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="6"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnSub"
+                        style="@style/KeyText.KeyOp"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_accent"
+                        android:text="−"
+                        android:textColor="?attr/vcKeyAccentText" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn1"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="1"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn2"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="2"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btn3"
+                        style="@style/KeyText"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_white"
+                        android:text="3"
+                        android:textColor="?attr/vcKeyText" />
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnAdd"
+                        style="@style/KeyText.KeyOp"  
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_key_accent"
+                        android:text="+"
+                        android:textColor="?attr/vcKeyAccentText" />
+                </LinearLayout>
+
+                <!-- 末行：0 和小数点占左侧两格，下面加一排装饰小灯；
+                     等于号做成两格宽、并且一直加高到小灯这一行，面积更大更好按 -->
+                <!-- 末行：0 和 . 跟上面数字键同样宽高，一点不压缩；
+                     它们下面那条空白用喇叭孔斜线装饰填上；
+                     等于号从这一行一直加高到装饰带底边，面积更大更好按，
+                     三者底边落在同一条线上，版面不会显得歪 -->
+                <LinearLayout
+                    android:id="@+id/bottomArea"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/zeroRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:orientation="horizontal">
+
+                            <com.example.voicecalculator.KeyTextView
+                                android:id="@+id/btn0"
+                                style="@style/KeyText"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_key_white"
+                                android:text="0"
+                                android:textColor="?attr/vcKeyText" />
+
+                            <com.example.voicecalculator.KeyTextView
+                                android:id="@+id/btnDot"
+                                style="@style/KeyText"
+                                android:layout_width="0dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_key_white"
+                                android:text="."
+                                android:textColor="?attr/vcKeyText" />
+                        </LinearLayout>
+
+                        <!-- 喇叭发音孔装饰：上下各留一点空隙，不贴着按键也不贴着底边 -->
+                        <LinearLayout
+                            android:id="@+id/ventBlock"
+                            android:layout_width="match_parent"
+                            android:layout_height="15dp"
+                            android:importantForAccessibility="noHideDescendants"
+                            android:orientation="vertical"
+                            android:paddingStart="6dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="6dp"
+                            android:paddingBottom="4dp">
+
+                            <com.example.voicecalculator.VentView
+                                android:id="@+id/ventStrip"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:importantForAccessibility="no" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.example.voicecalculator.KeyTextView
+                        android:id="@+id/btnEquals"
+                        style="@style/KeyText"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_key_equals"
+                        android:text="="
+                        android:textColor="?attr/vcEqText"
+                        android:autoSizeMaxTextSize="64sp"
+                        android:autoSizeMinTextSize="30sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 第二页：历史 -->
+        <LinearLayout
+            android:id="@+id/pageHistory"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="计算历史"
+                    android:textColor="?attr/vcText"
+                    android:fontFamily="sans-serif-medium"
+                android:textSize="20sp"
+                     />
+
+            </LinearLayout>
+
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:id="@+id/historyContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="12dp" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- 第三页：设置 -->
+        <ScrollView
+            android:id="@+id/pageSettings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="24dp">
+
+                <!-- 标题 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="设置"
+                            android:textColor="?attr/vcText"
+                            android:fontFamily="sans-serif-medium"
+                android:textSize="24sp"
+                             />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:text="外观、声音与数据"
+                            android:textColor="?attr/vcTextMute"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 外观放在第一个分组：换主题是打开设置最常做的事，不用往下翻 -->
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="外观" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:orientation="horizontal"
+                    android:padding="7dp">
+
+                    <TextView
+                        android:id="@+id/themeDay"
+                        android:layout_width="0dp"
+                        android:layout_height="60dp"
+                        android:layout_weight="1"
+                        android:drawablePadding="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="白天"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/themeNight"
+                        android:layout_width="0dp"
+                        android:layout_height="60dp"
+                        android:layout_weight="1"
+                        android:drawablePadding="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="夜间"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/themeEye"
+                        android:layout_width="0dp"
+                        android:layout_height="60dp"
+                        android:layout_weight="1"
+                        android:drawablePadding="4dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="护眼"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="语音播报" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="15dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="15dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="语音播报"
+                            android:src="@drawable/ic_set_volume" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="语音播报"
+                                android:textColor="?attr/vcText"
+                                android:fontFamily="sans-serif-medium"
+                android:textSize="17sp"
+                                 />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="总开关，关闭后所有声音停止"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            style="@style/IosSwitch"
+                            android:id="@+id/switchMaster"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="52dp"
+                        android:background="?attr/vcChip" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="15dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="15dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="按键播报"
+                            android:src="@drawable/ic_set_key" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="按键语音"
+                                android:textColor="?attr/vcText"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="每按一个键读一次"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            style="@style/IosSwitch"
+                            android:id="@+id/switchKey"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="52dp"
+                        android:background="?attr/vcChip" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="15dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="15dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="结果播报"
+                            android:src="@drawable/ic_set_result" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="结果语音"
+                                android:textColor="?attr/vcText"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="算完读出整段算式和结果"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            style="@style/IosSwitch"
+                            android:id="@+id/switchResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="52dp"
+                        android:background="?attr/vcChip" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="15dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="15dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="自然语音"
+                            android:src="@drawable/ic_set_volume" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="改用手机语音"
+                                android:textColor="?attr/vcText"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:id="@+id/naturalHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="默认用内置女声，声音统一；手机语音只作备用"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            style="@style/IosSwitch"
+                            android:id="@+id/switchNatural"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="false" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="按键反馈" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="15dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="15dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="按键震动"
+                            android:src="@drawable/ic_set_key" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="按键震动"
+                                android:textColor="?attr/vcText"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="按下会震一下，知道自己按到了"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <Switch
+                            style="@style/IosSwitch"
+                            android:id="@+id/switchHaptic"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:checked="true" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="52dp"
+                        android:background="?attr/vcChip" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingStart="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="16dp"
+                        android:paddingBottom="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="震动力度"
+                                android:textColor="?attr/vcText"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:id="@+id/hapticLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_speed_pill"
+                                android:fontFamily="sans-serif-medium"
+                                android:paddingStart="14dp"
+                                android:paddingTop="5dp"
+                                android:paddingEnd="14dp"
+                                android:paddingBottom="5dp"
+                                android:text="中下"
+                                android:textColor="?attr/vcText"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <SeekBar
+                            android:id="@+id/seekHaptic"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:max="4"
+                            android:progress="1" />
+
+                        <!-- 5 档刻度名：拖动会吸附到整档，松手立刻试震一下 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="很轻"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="中下"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="中"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="中上"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:text="强"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="朗读速度" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="15dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="12dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="朗读速度"
+                            android:src="@drawable/ic_set_speed" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:text="说话快慢"
+                            android:textColor="?attr/vcText"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/speedLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_speed_pill"
+                            android:paddingStart="14dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="5dp"
+                            android:text="正常"
+                            android:textColor="?attr/vcText"
+                            android:fontFamily="sans-serif-medium"
+                android:textSize="14sp"
+                             />
+                    </LinearLayout>
+
+                    <SeekBar
+                        android:id="@+id/seekSpeed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:max="4"
+                        android:progress="2" />
+
+                    <!-- 5 档刻度：松手会吸到最近的档位，跨档带一下轻震，像有阻尼 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:baselineAligned="false"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/speedDot0"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/dot_off" />
+
+                            <TextView
+                                android:id="@+id/speedName0"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="慢"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/speedDot1"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/dot_off" />
+
+                            <TextView
+                                android:id="@+id/speedName1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="较慢"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/speedDot2"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/dot_off" />
+
+                            <TextView
+                                android:id="@+id/speedName2"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="正常"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/speedDot3"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/dot_off" />
+
+                            <TextView
+                                android:id="@+id/speedName3"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="较快"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                        <Space
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <View
+                                android:id="@+id/speedDot4"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/dot_off" />
+
+                            <TextView
+                                android:id="@+id/speedName4"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="快"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnTestVoice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_key_blue"
+                    android:gravity="center"
+                    android:paddingTop="15dp"
+                    android:paddingBottom="15dp"
+                    android:text="试听一段语音"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="sans-serif-medium"
+                android:textSize="17sp"
+                     />
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="数据" />
+
+                <LinearLayout
+                    android:id="@+id/btnResetDefaults"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="15dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="15dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="恢复默认"
+                        android:src="@drawable/ic_set_restore" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="恢复默认"
+                            android:textColor="?attr/vcAccent"
+                            android:fontFamily="sans-serif-medium"
+                android:textSize="17sp"
+                             />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="语速和播报开关回到初始状态"
+                            android:textColor="?attr/vcTextMute"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="进入"
+                        android:src="@drawable/ic_arrow_right" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="使用说明" />
+
+                <LinearLayout
+                    android:id="@+id/btnGuide"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="15dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="15dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:contentDescription="使用说明"
+                        android:src="@drawable/ic_set_help" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="使用说明"
+                            android:textColor="?attr/vcAccent"
+                            android:fontFamily="sans-serif-medium"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="新手看这里：怎么算、怎么改、怎么看过程"
+                            android:textColor="?attr/vcTextMute"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="进入"
+                        android:src="@drawable/ic_arrow_right" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/SettingsGroupLabel"
+                    android:text="关于" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_soft"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
+                            android:contentDescription="应用图标"
+                            android:src="@drawable/ic_app_logo" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="语音计算器"
+                                android:textColor="?attr/vcText"
+                                android:fontFamily="sans-serif-medium"
+                android:textSize="18sp"
+                                 />
+
+                            <TextView
+                                android:id="@+id/appVersion"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="版本"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:lineSpacingExtra="4dp"
+                        android:text="逐步记录每一步计算，点击任意一个数字就能修改，改完自动重算。不需要联网、不需要账号、不读通讯录，只用数字键输入。"
+                        android:textColor="?attr/vcTextMute"
+                        android:textSize="13sp" />
+
+                    <!-- 开源地址：点一下用浏览器打开 GitHub 仓库，长按复制链接 -->
+                    <LinearLayout
+                        android:id="@+id/btnRepo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_card_soft"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="11dp"
+                        android:paddingEnd="10dp"
+                        android:paddingBottom="11dp">
+
+                        <ImageView
+                            android:id="@+id/repoIcon"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:contentDescription="开源地址"
+                            android:src="@drawable/ic_link" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="开源地址 · 点一下打开，长按复制"
+                                android:textColor="?attr/vcTextMute"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/repoUrl"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="github.com/anranshiguang/VoiceCalculator"
+                                android:textColor="?attr/vcAccent"
+                                android:textSize="14sp" />
+                        </LinearLayout>
+
+                        <ImageView
+                            android:id="@+id/repoArrow"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:contentDescription="打开"
+                            android:src="@drawable/ic_arrow_right" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="?attr/vcChip" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:letterSpacing="0.04"
+                        android:text="语音计算器 by 安然"
+                        android:textColor="?attr/vcTextMute"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- 底部功能导航：计算 / 历史 / 设置 -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:background="@drawable/bg_bottom_nav"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/navCalc"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="9dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_selected"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navCalcIcon"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/ic_nav_calc" />
+
+            <TextView
+                android:id="@+id/navCalcText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="计算"
+                android:textColor="?attr/vcAccent"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navHistory"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginEnd="4dp"
+            android:layout_marginBottom="9dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navHistoryIcon"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/ic_nav_history" />
+
+            <TextView
+                android:id="@+id/navHistoryText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="历史"
+                android:textColor="?attr/vcTextSub"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="9dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="9dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_nav_item"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/navSettingsIcon"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:src="@drawable/ic_nav_settings" />
+
+            <TextView
+                android:id="@+id/navSettingsText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="sans-serif-medium"
+                android:text="设置"
+                android:textColor="?attr/vcTextSub"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>

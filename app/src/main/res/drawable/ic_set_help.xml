@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设置页「使用说明」图标：圆圈里一个问号，和其他设置图标同一套蓝 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#1769FF"
+        android:pathData="M12,2a10,10 0 1 0 0,20a10,10 0 1 0 0,-20zM12,4a8,8 0 1 1 0,16a8,8 0 1 1 0,-16z" />
+    <path
+        android:pathData="M9.4,9.4c0,-1.5 1.1,-2.6 2.7,-2.6c1.5,0 2.6,1 2.6,2.3c0,1.1 -0.5,1.7 -1.6,2.3c-0.8,0.5 -1.1,0.9 -1.1,1.7v0.3"
+        android:strokeColor="#1769FF"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M12,16.7m-1.15,0a1.15,1.15 0 1 0 2.3,0a1.15,1.15 0 1 0 -2.3,0"
+        android:fillColor="#1769FF" />
+</vector>

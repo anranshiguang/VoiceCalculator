@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  可以点的数字：给一层很浅的底，让人一眼看出「这块能按」。
+  比页面底色只深一点点，不抢数字本身的注意力。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/vcChip" />
+    <corners android:radius="6dp" />
+</shape>

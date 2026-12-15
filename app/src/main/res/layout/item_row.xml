@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  一步计算占一行。
+  rowBody 里的数字和运算符由代码按「这一步实际有哪几个数」动态放进去，
+  所以 3 + 3 = 6 和 2 × 5 = 10 都能各自成行，每个数字单独可点。
+  整行一律靠左：序号 → 算式 → 结果，结果紧跟算式，不再被推到最右边。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical|start"
+    android:orientation="horizontal"
+    android:paddingStart="8dp"
+    android:paddingTop="9dp"
+    android:paddingEnd="8dp"
+    android:paddingBottom="9dp">
+
+    <TextView
+        android:id="@+id/stepBadge"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_badge"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:text="1"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:id="@+id/rowBody"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:gravity="start|center_vertical"
+        android:orientation="horizontal" />
+
+    <TextView
+        android:id="@+id/rowResult"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="start"
+        android:maxLines="2"
+        android:text="= 6"
+        android:textColor="?attr/vcAccent"
+        android:textSize="23sp" />
+</LinearLayout>

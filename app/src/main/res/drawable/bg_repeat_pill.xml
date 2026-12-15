@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 「重复播报」胶囊：浅蓝渐变 + 细描边 + 极淡阴影 -->
+    <item android:top="1.5dp">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/vcPillBorder" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:startColor="?attr/vcPillTop" android:endColor="?attr/vcPillBottom" android:angle="90" />
+            <stroke android:width="1dp" android:color="?attr/vcPillBorder" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+</layer-list>

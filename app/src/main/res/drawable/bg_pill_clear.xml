@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 历史页底部「清空记录」：低调的浅底胶囊，不再用刺眼的红色按钮挂在右上角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/vcChip" />
+    <corners android:radius="16dp" />
+</shape>

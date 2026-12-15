@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      按键文字：只用 sans-serif-medium（真实字重）。
+      不要用 sans-serif-black，也不要叠 textStyle="bold" ——
+      这台机器上没有对应粗细的字形文件，系统会做「合成加粗」，
+      把笔画横向硬撑一圈，边缘立刻发毛，这就是看着粗糙的根源。
+    -->
+    <style name="KeyText">
+        <item name="android:layout_height">match_parent</item>
+        <!-- 键间距收紧到 2dp：等于号加大后不容易按错，省下的空隙都留给按键本身 -->
+        <item name="android:layout_marginStart">2dp</item>
+        <item name="android:layout_marginEnd">2dp</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:layout_marginBottom">2dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center</item>
+        <!-- 关掉字体自带的上下留白，否则字会整体偏下 2~3dp -->
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textColor">?attr/vcKeyText</item>
+        <item name="android:textSize">48sp</item>
+        <!-- 字号跟着格子大小走：屏幕矮、系统字体调大时自动缩小，
+             不会再出现数字被按钮裁掉一半的情况；格子够大时仍按 48sp 显示 -->
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">26sp</item>
+        <item name="android:autoSizeMaxTextSize">48sp</item>
+        <item name="android:autoSizeStepGranularity">2sp</item>
+    </style>
+
+    <!-- 运算符：只放大符号本身，按钮尺寸不变 -->
+    <style name="KeyText.KeyOp" parent="@style/KeyText">
+        <item name="android:autoSizeMinTextSize">34sp</item>
+        <item name="android:autoSizeMaxTextSize">60sp</item>
+    </style>
+
+    <!-- 文字键（回退）：两个字比单个数字宽，字号给到 28sp 左右最稳 -->
+    <style name="KeyText.KeyWord" parent="@style/KeyText">
+        <item name="android:autoSizeMinTextSize">18sp</item>
+        <item name="android:autoSizeMaxTextSize">28sp</item>
+    </style>
+
+    <!-- 细轨道小开关：44x24 胶囊 + 20dp 圆钮，比原生 Switch 小一号更好看 -->
+    <style name="IosSwitch">
+        <item name="android:track">@drawable/switch_track</item>
+        <item name="android:thumb">@drawable/switch_thumb</item>
+        <item name="android:switchMinWidth">48dp</item>
+        <item name="android:switchPadding">12dp</item>
+        <item name="android:thumbTextPadding">0dp</item>
+    </style>
+
+    <!-- 设置页分组小标题 -->
+    <style name="SettingsGroupLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:textColor">?attr/vcTextMute</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

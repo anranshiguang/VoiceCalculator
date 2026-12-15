@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  三套主题：白天（默认）/ 夜间 / 护眼。
+  结构、尺寸完全一样，只有颜色不同，所以用同一批属性、同一份布局。
+  App 启动时按用户设置 setTheme() 切到对应那一套。
+-->
+<resources>
+
+    <!-- ================= 白天 ================= -->
+    <style name="Theme.VoiceCalculator" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/blue</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">@color/text_dark</item>
+
+        <item name="vcBg">#EAF1FF</item>
+        <item name="vcCard">#FFFFFF</item>
+        <item name="vcCardEdge">#DCE4F2</item>
+        <item name="vcCardBorder">#E7EDF7</item>
+        <item name="vcTopbarStart">#E9F1FF</item>
+        <item name="vcTopbarEnd">#F7FAFF</item>
+        <item name="vcText">#0F172A</item>
+        <item name="vcTextSub">#475569</item>
+        <item name="vcTextMute">#8B9AB2</item>
+        <item name="vcAccent">#1769FF</item>
+        <item name="vcOnAccent">#FFFFFF</item>
+        <item name="vcChip">#F2F6FC</item>
+        <item name="vcKeyTop">#FFFFFF</item>
+        <item name="vcKeyBottom">#EEF2F8</item>
+        <item name="vcKeyEdge">#D9E0EB</item>
+        <item name="vcKeyStroke">#E3E9F2</item>
+        <item name="vcKeyText">#101828</item>
+        <item name="vcKeyRedEdge">#F3C0CA</item>
+        <item name="vcKeyRedTop">#FFF0F3</item>
+        <item name="vcKeyRedBottom">#FFD9E0</item>
+        <item name="vcKeyRedStroke">#FFC9D3</item>
+        <item name="vcKeyGrayEdge">#D5DCE8</item>
+        <item name="vcKeyGrayTop">#F5F7FB</item>
+        <item name="vcKeyGrayBottom">#E8EDF5</item>
+        <item name="vcKeyGrayStroke">#E0E6F0</item>
+        <item name="vcKeyBlueEdge">#C3D7F5</item>
+        <item name="vcKeyBlueTop">#F2F7FF</item>
+        <item name="vcKeyBlueBottom">#DFECFF</item>
+        <item name="vcKeyBlueStroke">#D0DFF8</item>
+        <item name="vcKeyAccentTop">#F2F7FF</item>
+        <item name="vcKeyAccentBottom">#DFECFF</item>
+        <item name="vcKeyAccentEdge">#C3D7F5</item>
+        <item name="vcKeyAccentStroke">#D0DFF8</item>
+        <item name="vcKeyAccentText">#1560E8</item>
+        <item name="vcEqTop">#3E8CFF</item>
+        <item name="vcEqBottom">#1769FF</item>
+        <item name="vcEqEdge">#1C55C4</item>
+        <item name="vcEqStroke">#2F76F0</item>
+        <item name="vcEqText">#FFFFFF</item>
+        <item name="vcKeyRedText">#D9363E</item>
+        <item name="vcNavSel">#E1ECFF</item>
+        <item name="vcNavSelBorder">#C6DAFF</item>
+        <item name="vcSwitchOn">#1769FF</item>
+        <item name="vcSwitchOff">#DCE4F0</item>
+        <item name="vcSwitchThumb">#FFFFFF</item>
+        <item name="vcGlow">#FFFFFF</item>
+        <item name="vcBadgeBgTop">#3D8BFF</item>
+        <item name="vcBadgeBgBottom">#1769FF</item>
+        <item name="vcBadgeCircle">#33FFFFFF</item>
+        <item name="vcBadgeSymbol">#FFFFFF</item>
+        <item name="vcBadgeHiTop">#FFC64F</item>
+        <item name="vcBadgeHiBottom">#FF9A2E</item>
+        <item name="vcBadgeHiSymbol">#FFFFFF</item>
+        <item name="vcBadgeGlow">#FFB240</item>
+        <item name="vcGreenTop">#F3FBF6</item>
+        <item name="vcGreenBottom">#DBF2E5</item>
+        <item name="vcGreenBorder">#C0E6D0</item>
+        <item name="vcGreenLabel">#246B4D</item>
+        <item name="vcGreenExpr">#4F7A63</item>
+        <item name="vcPillTop">#FFFFFF</item>
+        <item name="vcPillBottom">#F2F8F4</item>
+        <item name="vcPillBorder">#CBE6D6</item>
+        <item name="vcVent">#C6D4E8</item>
+        <item name="vcNavBorder">#C6DAFF</item>
+        <item name="vcDivider">#E7EDF7</item>
+    </style>
+
+    <!-- ================= 夜间 ================= -->
+    <style name="Theme.VoiceCalculator.Night" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0E1116</item>
+        <item name="android:colorAccent">#6FA6FF</item>
+        <item name="android:statusBarColor">#0E1116</item>
+        <item name="android:navigationBarColor">#0E1116</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">#E8EEF8</item>
+
+        <item name="vcBg">#0F141C</item>
+        <item name="vcCard">#19202C</item>
+        <item name="vcCardEdge">#070A0F</item>
+        <item name="vcCardBorder">#2A3444</item>
+        <item name="vcTopbarStart">#151B24</item>
+        <item name="vcTopbarEnd">#0E1116</item>
+        <item name="vcText">#E8EEF8</item>
+        <item name="vcTextSub">#A9B7CB</item>
+        <item name="vcTextMute">#6E7D92</item>
+        <item name="vcAccent">#82B4FF</item>
+        <item name="vcOnAccent">#0B0E13</item>
+        <item name="vcChip">#222C3C</item>
+        <item name="vcKeyTop">#2E3848</item>
+        <item name="vcKeyBottom">#212A38</item>
+        <item name="vcKeyEdge">#0D1219</item>
+        <item name="vcKeyStroke">#3A4658</item>
+        <item name="vcKeyText">#E4EBF5</item>
+        <item name="vcKeyRedEdge">#3A1B22</item>
+        <item name="vcKeyRedTop">#4A2A33</item>
+        <item name="vcKeyRedBottom">#3B2029</item>
+        <item name="vcKeyRedStroke">#5A3440</item>
+        <item name="vcKeyGrayEdge">#0D1219</item>
+        <item name="vcKeyGrayTop">#2B3340</item>
+        <item name="vcKeyGrayBottom">#1E2530</item>
+        <item name="vcKeyGrayStroke">#333D4C</item>
+        <item name="vcKeyBlueEdge">#0C1118</item>
+        <item name="vcKeyBlueTop">#2C3D58</item>
+        <item name="vcKeyBlueBottom">#202C41</item>
+        <item name="vcKeyBlueStroke">#374B66</item>
+        <item name="vcKeyAccentTop">#2C3D58</item>
+        <item name="vcKeyAccentBottom">#202C41</item>
+        <item name="vcKeyAccentEdge">#0C1118</item>
+        <item name="vcKeyAccentStroke">#374B66</item>
+        <item name="vcKeyAccentText">#93BCFF</item>
+        <item name="vcEqTop">#6FAEFF</item>
+        <item name="vcEqBottom">#4C8BF0</item>
+        <item name="vcEqEdge">#24509B</item>
+        <item name="vcEqStroke">#7FB6FF</item>
+        <item name="vcEqText">#0A1220</item>
+        <item name="vcKeyRedText">#FF9099</item>
+        <item name="vcNavSel">#22324C</item>
+        <item name="vcNavSelBorder">#32496B</item>
+        <item name="vcSwitchOn">#5B9BFF</item>
+        <item name="vcSwitchOff">#2A3444</item>
+        <item name="vcSwitchThumb">#E8EEF8</item>
+        <item name="vcGlow">#9CC4FF</item>
+        <item name="vcBadgeBgTop">#222C3C</item>
+        <item name="vcBadgeBgBottom">#0F151E</item>
+        <item name="vcBadgeCircle">#26FFFFFF</item>
+        <item name="vcBadgeSymbol">#E8EEF8</item>
+        <item name="vcBadgeHiTop">#8FC0FF</item>
+        <item name="vcBadgeHiBottom">#4B8AF2</item>
+        <item name="vcBadgeHiSymbol">#0A1220</item>
+        <item name="vcBadgeGlow">#6FAEFF</item>
+        <item name="vcGreenTop">#1D2E24</item>
+        <item name="vcGreenBottom">#14211A</item>
+        <item name="vcGreenBorder">#325A44</item>
+        <item name="vcGreenLabel">#9BDFB8</item>
+        <item name="vcGreenExpr">#6FA98A</item>
+        <item name="vcPillTop">#2B3A34</item>
+        <item name="vcPillBottom">#202D27</item>
+        <item name="vcPillBorder">#46654F</item>
+        <item name="vcVent">#2E3A4C</item>
+        <item name="vcNavBorder">#32496B</item>
+        <item name="vcDivider">#232B38</item>
+    </style>
+
+    <!-- ================= 护眼（暖纸色，少蓝光） ================= -->
+    <style name="Theme.VoiceCalculator.Eye" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#E7E9D8</item>
+        <item name="android:colorAccent">#3F7D5A</item>
+        <item name="android:statusBarColor">#E7E9D8</item>
+        <item name="android:navigationBarColor">#E7E9D8</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:textColorPrimary">#2B2E22</item>
+
+        <item name="vcBg">#E7E9D8</item>
+        <item name="vcCard">#F7F8EE</item>
+        <item name="vcCardEdge">#D3D7C0</item>
+        <item name="vcCardBorder">#DCDEC9</item>
+        <item name="vcTopbarStart">#EFF1E2</item>
+        <item name="vcTopbarEnd">#F7F8EE</item>
+        <item name="vcText">#2B2E22</item>
+        <item name="vcTextSub">#565B47</item>
+        <item name="vcTextMute">#8A8F78</item>
+        <item name="vcAccent">#3F7D5A</item>
+        <item name="vcOnAccent">#FFFFFF</item>
+        <item name="vcChip">#E3E6D3</item>
+        <item name="vcKeyTop">#FBFBF1</item>
+        <item name="vcKeyBottom">#E9EBD9</item>
+        <item name="vcKeyEdge">#D2D6C1</item>
+        <item name="vcKeyStroke">#DDE0CC</item>
+        <item name="vcKeyText">#2B2E22</item>
+        <item name="vcKeyRedEdge">#D9B9B6</item>
+        <item name="vcKeyRedTop">#F7E6E4</item>
+        <item name="vcKeyRedBottom">#F0D8D6</item>
+        <item name="vcKeyRedStroke">#E2C7C4</item>
+        <item name="vcKeyGrayEdge">#D2D6C1</item>
+        <item name="vcKeyGrayTop">#F7F8EE</item>
+        <item name="vcKeyGrayBottom">#E9EBD9</item>
+        <item name="vcKeyGrayStroke">#DDE0CC</item>
+        <item name="vcKeyBlueEdge">#C0CFAD</item>
+        <item name="vcKeyBlueTop">#EFF4E6</item>
+        <item name="vcKeyBlueBottom">#DDE9D0</item>
+        <item name="vcKeyBlueStroke">#CDDABE</item>
+        <item name="vcKeyAccentTop">#EFF4E6</item>
+        <item name="vcKeyAccentBottom">#DDE9D0</item>
+        <item name="vcKeyAccentEdge">#C0CFAD</item>
+        <item name="vcKeyAccentStroke">#CDDABE</item>
+        <item name="vcKeyAccentText">#3E6B4A</item>
+        <item name="vcEqTop">#55976E</item>
+        <item name="vcEqBottom">#3F7D5A</item>
+        <item name="vcEqEdge">#2E6045</item>
+        <item name="vcEqStroke">#4A8862</item>
+        <item name="vcEqText">#FFFFFF</item>
+        <item name="vcKeyRedText">#9C443C</item>
+        <item name="vcNavSel">#DBE7D0</item>
+        <item name="vcNavSelBorder">#C3D4B3</item>
+        <item name="vcSwitchOn">#3F7D5A</item>
+        <item name="vcSwitchOff">#D2D7C0</item>
+        <item name="vcSwitchThumb">#FBFBF1</item>
+        <item name="vcGlow">#FFFFFF</item>
+        <item name="vcBadgeBgTop">#4F7A5A</item>
+        <item name="vcBadgeBgBottom">#35553F</item>
+        <item name="vcBadgeCircle">#26FFFFFF</item>
+        <item name="vcBadgeSymbol">#F6F7EE</item>
+        <item name="vcBadgeHiTop">#F3D98D</item>
+        <item name="vcBadgeHiBottom">#DDB55A</item>
+        <item name="vcBadgeHiSymbol">#3B3218</item>
+        <item name="vcBadgeGlow">#EFCF7E</item>
+        <item name="vcGreenTop">#F2F7EA</item>
+        <item name="vcGreenBottom">#E0EDD4</item>
+        <item name="vcGreenBorder">#C6DAB8</item>
+        <item name="vcGreenLabel">#3E6B4A</item>
+        <item name="vcGreenExpr">#5F7C63</item>
+        <item name="vcPillTop">#FBFCF4</item>
+        <item name="vcPillBottom">#EDF1E1</item>
+        <item name="vcPillBorder">#D2DAC2</item>
+        <item name="vcVent">#CFD4BB</item>
+        <item name="vcNavBorder">#C3D4B3</item>
+        <item name="vcDivider">#DCDEC9</item>
+    </style>
+</resources>

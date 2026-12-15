@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主行动按钮（试听语音等）：蓝色渐变，去掉原来的 5dp 厚阴影，与小键盘按键统一 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="#1B67F0"
+                android:startColor="#3D8BFF" />
+            <stroke
+                android:width="1dp"
+                android:color="#2A6FE8" />
+            <corners android:radius="16dp" />
+        </shape>
+    </item>
+</layer-list>

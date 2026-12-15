@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="KeyTextView">
+        <!-- 大号符号的字框比按键高，居中会被顶偏，用它做垂直微调 -->
+        <attr name="textYOffset" format="dimension" />
+        <!-- 用矢量画出来的符号（目前只有删除键 backspace），比字库里的符号更实在 -->
+        <attr name="keyGlyph" format="string" />
+    </declare-styleable>
+
+    <!--
+      主题色属性：三套主题（白天 / 夜间 / 护眼）各自给这些属性赋值，
+      布局和 drawable 里一律引用属性而不是写死颜色，切主题时只换 Theme 就行。
+    -->
+    <!-- 页面底色、卡片、描边 -->
+    <attr name="vcBg" format="color" />
+    <attr name="vcCard" format="color" />
+    <attr name="vcCardEdge" format="color" />
+    <attr name="vcCardBorder" format="color" />
+    <attr name="vcTopbarStart" format="color" />
+    <attr name="vcTopbarEnd" format="color" />
+
+    <!-- 文字三级：主文字 / 次要 / 更淡 -->
+    <attr name="vcText" format="color" />
+    <attr name="vcTextSub" format="color" />
+    <attr name="vcTextMute" format="color" />
+
+    <!-- 强调色（蓝）与强调色上的文字 -->
+    <attr name="vcAccent" format="color" />
+    <attr name="vcOnAccent" format="color" />
+
+    <!-- 浅色块 / 可点数字的底 -->
+    <attr name="vcChip" format="color" />
+
+    <!-- 键帽：上亮下暗 + 底部厚度 + 描边 -->
+    <attr name="vcKeyTop" format="color" />
+    <attr name="vcKeyBottom" format="color" />
+    <attr name="vcKeyEdge" format="color" />
+    <attr name="vcKeyStroke" format="color" />
+    <attr name="vcKeyText" format="color" />
+
+    <!-- 结果绿卡 -->
+    <attr name="vcGreenTop" format="color" />
+    <attr name="vcGreenBottom" format="color" />
+    <attr name="vcGreenBorder" format="color" />
+    <attr name="vcGreenLabel" format="color" />
+    <attr name="vcGreenExpr" format="color" />
+
+    <!-- 浅色胶囊（播报 / 保存） -->
+    <attr name="vcPillTop" format="color" />
+    <attr name="vcPillBottom" format="color" />
+    <attr name="vcPillBorder" format="color" />
+
+    <!-- 底部导航的细边框 -->
+    <attr name="vcNavBorder" format="color" />
+
+    <!-- 底部喇叭孔装饰条纹 -->
+    <attr name="vcVent" format="color" />
+
+    <!-- 分隔线 -->
+    <attr name="vcDivider" format="color" />
+    <!-- 三种特殊键帽：C（粉）、删除/退回（灰蓝）、次要蓝色键 -->
+    <attr name="vcKeyRedEdge" format="color" />
+    <attr name="vcKeyRedTop" format="color" />
+    <attr name="vcKeyRedBottom" format="color" />
+    <attr name="vcKeyRedStroke" format="color" />
+    <attr name="vcKeyGrayEdge" format="color" />
+    <attr name="vcKeyGrayTop" format="color" />
+    <attr name="vcKeyGrayBottom" format="color" />
+    <attr name="vcKeyGrayStroke" format="color" />
+    <attr name="vcKeyBlueEdge" format="color" />
+    <attr name="vcKeyBlueTop" format="color" />
+    <attr name="vcKeyBlueBottom" format="color" />
+    <attr name="vcKeyBlueStroke" format="color" />
+
+    <!-- 运算符键：统一用主题主色的浅色键帽（不再各色混搭） -->
+    <attr name="vcKeyAccentTop" format="color" />
+    <attr name="vcKeyAccentBottom" format="color" />
+    <attr name="vcKeyAccentEdge" format="color" />
+    <attr name="vcKeyAccentStroke" format="color" />
+    <attr name="vcKeyAccentText" format="color" />
+
+    <!-- 等号键：主题主色渐变，整屏只此一颗高饱和大键 -->
+    <attr name="vcEqTop" format="color" />
+    <attr name="vcEqBottom" format="color" />
+    <attr name="vcEqEdge" format="color" />
+    <attr name="vcEqStroke" format="color" />
+    <attr name="vcEqText" format="color" />
+
+    <!-- C 键红字 -->
+    <attr name="vcKeyRedText" format="color" />
+
+    <!-- 底部导航选中底、主题选项选中底 -->
+    <attr name="vcNavSel" format="color" />
+    <attr name="vcNavSelBorder" format="color" />
+
+    <!-- 开关：开/关轨道与滑钮 -->
+    <attr name="vcSwitchOn" format="color" />
+    <attr name="vcSwitchOff" format="color" />
+    <attr name="vcSwitchThumb" format="color" />
+
+    <!-- 结果变化时的一次柔光 -->
+    <attr name="vcGlow" format="color" />
+
+    <!-- 左上角运算符徽标：底色渐变、三颗普通圆钮、右下高亮圆与柔光 -->
+    <attr name="vcBadgeBgTop" format="color" />
+    <attr name="vcBadgeBgBottom" format="color" />
+    <attr name="vcBadgeCircle" format="color" />
+    <attr name="vcBadgeSymbol" format="color" />
+    <attr name="vcBadgeHiTop" format="color" />
+    <attr name="vcBadgeHiBottom" format="color" />
+    <attr name="vcBadgeHiSymbol" format="color" />
+    <attr name="vcBadgeGlow" format="color" />
+</resources>
